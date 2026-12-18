@@ -10,14 +10,14 @@ export interface DetailSection {
 }
 
 export const FORKLIFT_SECTIONS: DetailSection[] = [
-  { id: 'overview', title: { ko: '개요', en: '' } },
-  { id: 'role', title: { ko: '내 역할', en: '' } },
-  { id: 'system', title: { ko: '시스템 구성', en: '' } },
-  { id: 'slam', title: { ko: '① 2D LiDAR SLAM · 자율 주행', en: '' } },
-  { id: 'footprint', title: { ko: '② 비대칭 다각형 풋프린트 설계 (1저자 논문)', en: '' } },
-  { id: 'dataset', title: { ko: '③ 팔레트 데이터셋 · YOLO 학습', en: '' } },
-  { id: 'controller', title: { ko: '④ RGB 접근 제어기 시도 기록', en: '' } },
-  { id: 'next', title: { ko: '남은 과제 / 배운 점', en: '' }, pending: '추후 직접 작성' },
+  { id: 'overview', title: { ko: '개요', en: 'Overview' } },
+  { id: 'role', title: { ko: '내 역할', en: 'My role' } },
+  { id: 'system', title: { ko: '시스템 구성', en: 'System configuration' } },
+  { id: 'slam', title: { ko: '① 2D LiDAR SLAM · 자율 주행', en: '① 2D LiDAR SLAM · Autonomous navigation' } },
+  { id: 'footprint', title: { ko: '② 비대칭 다각형 풋프린트 설계 (1저자 논문)', en: '② Asymmetric polygon footprint design (first-author paper)' } },
+  { id: 'dataset', title: { ko: '③ 팔레트 데이터셋 · YOLO 학습', en: '③ Pallet dataset · YOLO training' } },
+  { id: 'controller', title: { ko: '④ RGB 접근 제어기 시도 기록', en: '④ RGB approach controller: record of attempts' } },
+  { id: 'next', title: { ko: '남은 과제 / 배운 점', en: 'Remaining work / Lessons learned' }, pending: '추후 직접 작성' },
 ];
 
 export const sectionTitle = (s: DetailSection, lang: Lang) => s.title[lang] || s.title.ko;

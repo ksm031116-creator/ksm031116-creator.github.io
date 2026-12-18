@@ -33,7 +33,31 @@ const ko = {
 export type UIKey = keyof typeof ko;
 
 // 영어 문구. 빈 키는 한국어로 대체된다.
-const en: Partial<Record<UIKey, string>> = {};
+const en: Partial<Record<UIKey, string>> = {
+  'lang.nav': 'Language',
+  'bio.label': 'About',
+  'bio.short': 'Short',
+  'bio.long': 'Long',
+  'hero.toFeature': 'Watch the autonomous forklift demo',
+  'feature.label': 'Featured project',
+  'feature.mine': 'What I worked on',
+  'feature.more': 'Read more — a record of attempts, causes, and improvements',
+  'video.scenes': 'Video scenes',
+  'video.mineLegend': 'Scenes showing the parts I worked on',
+  'video.mineSr': '(my part)',
+  'video.watchAt': 'Watch in the video at',
+  'video.fallback': 'This browser cannot play the video.',
+  'section.research': 'Other research projects',
+  'section.projects': 'Projects',
+  'section.wip': 'In development',
+  'section.activities': 'Talks · Activities',
+  'section.certs': 'Certifications',
+  'footer.updated': 'Last updated',
+  'detail.back': '← Back to home',
+  'detail.toc': 'Contents',
+  'notFound.title': 'Page not found',
+  'notFound.home': 'Home',
+};
 
 export const ui: Record<Lang, Partial<Record<UIKey, string>>> = { ko, en };
 

@@ -1,0 +1,78 @@
+# Main page copy, English draft. Translated from ko.yaml (the source of truth).
+# Numbers, proper nouns and the scope of my role must stay identical to ko.yaml.
+name: Kwon Seungmin
+photo: ../../assets/profile/profile.jpg
+photoAlt: Profile photo of Kwon Seungmin
+
+bio:
+  short:
+    - I am a third-year Computer Engineering student at Hoseo University and an undergraduate researcher at NCLab. On the **autonomous forklift** project, an industry–academia collaboration with Zenix, I was responsible for LiDAR SLAM, autonomous navigation, and pallet recognition. I also take part in cybersecurity evaluation research and build web and app services myself.
+  long:
+    - I have been working as an undergraduate researcher at NETWORKCLOUD LAB (NCLab) since March 2026.
+    - On the Zenix industry–academia autonomous forklift project, I was responsible for 2D LiDAR-based SLAM and autonomous navigation, and I built the pallet recognition dataset and the approach controller. I presented the asymmetric footprint design that came out of this work as a first-author poster at the Chungcheong Branch Conference of the Korea Institute of Information Security and Cryptology (KIISC).
+    - On a cyber resilience project led by KISA, I organized the IoCs of attack scenarios and compared them against real incident reports. In coursework and in my own time, I build services such as a search engine web service and a Korean-learning app.
+
+feature:
+  title: Autonomous Forklift
+  pitch: A small logistics robot that builds a map with a camera and LiDAR, drives itself, finds a pallet, and inserts its forks
+  meta: [Zenix industry–academia project, "2026.04 – 11", Team Ghost LiDAR, Undergraduate participating researcher]
+  videoLabel: Autonomous forklift demo video by Team Ghost LiDAR
+  videoCaption: Team Ghost LiDAR demo video · 4 min 28 s · no sound
+  poster: ../../assets/forklift/video_poster.jpg
+  stats:
+    - big: First author
+      text: Conference poster presentation · KIISC Chungcheong Branch 2026
+    - big: 1,094 images
+      text: Pallet recognition dataset I built myself (shot from 13 angles)
+    - big: 32 cm
+      text: Footprint that achieved both narrow-passage traversal and collision avoidance
+  cards:
+    - tag: Official team role
+      title: 2D LiDAR SLAM · Autonomous navigation
+      image: ../../assets/forklift/card_slam.jpg
+      alt: AMCL localization map
+      text: The number of LiDAR points varied between 223 and 227 per rotation, which made SLAM reject the scans. I solved this with a scan normalization node and implemented autonomous exploration and goal navigation with slam_toolbox, AMCL, and Nav2.
+      jump: 82
+    - tag: Computer vision
+      title: Pallet recognition · RGB approach
+      image: ../../assets/forklift/card_pallet.jpg
+      alt: YOLOv8 detection results for the pallet and its holes
+      text: I shot from 13 angles to build a 1,094-image dataset of the pallet and its left and right holes, and trained YOLOv8. Through tests on the real robot, I kept refining a controller that estimates the pallet pose from RGB keypoints, approaches the pallet, and hands over.
+      jump: 0
+    - tag: First-author paper
+      title: Asymmetric polygon footprint design
+      image: ../../assets/forklift/card_footprint.jpg
+      alt: Diagram of the asymmetric polygon footprint
+      text: A circular footprint could not cover the forks at the front, so the robot collided. A 6-vertex footprint extended only at the front achieved both collision avoidance and passage through a 32 cm wide corridor, in Gazebo and on the real robot.
+      links:
+        - label: Poster
+          href: /projects/forklift/#footprint
+          todo: 포스터 PDF 받으면 연결
+        - label: Paper
+          href: /projects/forklift/#footprint
+          todo: 논문 PDF 받으면 연결
+  note: ToF alignment and fork insertion in the docking scenes were handled by teammates.
+  stack: [ROS 2, slam_toolbox, AMCL, Nav2, explore_lite, YOLOv8, OpenCV solvePnP, ToF RGB-D camera, TurtleBot3, Raspberry Pi 4, Gazebo]
+
+wipNote: More will be added.
+
+activities:
+  items:
+    # 영문 회사명은 아직 확인하지 못했다. 확인 전까지 받은 이름 그대로 둔다.
+    - text: Internship — 주식회사 아토링크
+      todo: 현장실습 기간 미정 · 영문 회사명 미정
+    - { text: Attended the AI·SW Talent Festival, date: "2026.11" }
+    - { text: Volunteered at the AX Convergence Camp and the AI Creative Science Booth, date: "2026.11" }
+    - { text: Made the NCLab recruitment poster, date: "2026.10" }
+    - { text: "Team award (Excellent Work) at the Industry–Academia Cooperation Festival*", date: "2026" }
+    - { text: Presented a lab seminar on Git, date: "2026.09" }
+    - { text: Attended the Supply Chain Security Workshop, date: "2026.06" }
+    - { text: "Paper seminar presentation — kTLS, security resilience", date: "2026.03" }
+  footnote: "* I am not on the list of awardees because I belong to a different program."
+
+certs:
+  - { name: Craftsman Information Equipment Operation, date: "2021.07" }
+  - { name: Craftsman Electronic Apparatus, date: "2021.07" }
+  - { name: Craftsman Fork Lift Truck Operator, date: "2024.06" }
+  - { name: Network Manager Level 2 (expired), todo: 취득 연월 미정 }
+  - { name: AI Utilization Specialist (private certification), todo: 취득 연월 미정 }

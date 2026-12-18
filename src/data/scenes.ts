@@ -16,12 +16,12 @@ export interface Scene {
 }
 
 export const SCENES: Scene[] = [
-  { t: 0, mine: true, label: { ko: 'RGB 접근 테스트', en: '' } },
-  { t: 51, mine: false, label: { ko: '인식 화면 (RGB·Depth·ROI)', en: '' } },
-  { t: 82, mine: true, label: { ko: '지도 생성·자율 탐색', en: '' } },
-  { t: 118, mine: true, label: { ko: '목적지 지정 주행', en: '' } },
-  { t: 160, mine: false, label: { ko: 'Yaw 정렬 도킹', en: '' } },
-  { t: 202, mine: false, label: { ko: 'Yaw 비정렬 도킹', en: '' } },
+  { t: 0, mine: true, label: { ko: 'RGB 접근 테스트', en: 'RGB approach test' } },
+  { t: 51, mine: false, label: { ko: '인식 화면 (RGB·Depth·ROI)', en: 'Recognition view (RGB·Depth·ROI)' } },
+  { t: 82, mine: true, label: { ko: '지도 생성·자율 탐색', en: 'Map building · autonomous exploration' } },
+  { t: 118, mine: true, label: { ko: '목적지 지정 주행', en: 'Navigation to a set goal' } },
+  { t: 160, mine: false, label: { ko: 'Yaw 정렬 도킹', en: 'Yaw-aligned docking' } },
+  { t: 202, mine: false, label: { ko: 'Yaw 비정렬 도킹', en: 'Yaw-misaligned docking' } },
 ];
 
 export const sceneLabel = (s: Scene, lang: Lang) => s.label[lang] || s.label.ko;
