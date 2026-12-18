@@ -1,0 +1,23 @@
+---
+import { SITE } from '../config';
+import { languages, localePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+const codes = Object.keys(languages) as Lang[];
+---
+<nav class="lang" aria-label={t('lang.nav')}>
+  {codes.map((code, i) => (
+    <>
+      {i > 0 && ' · '}
+      {code === lang ? (
+        <b aria-current="page">{code.toUpperCase()}</b>
+      ) : SITE.liveLocales.includes(code) ? (
+        <a href={localePath(code, path)} hreflang={code} lang={code}>{code.toUpperCase()}</a>
+      ) : (
+        <span class="off" aria-disabled="true">{code.toUpperCase()}</span>
+      )}
+    </>
+  ))}
+</nav>

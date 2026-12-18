@@ -1,0 +1,102 @@
+---
+import { getImage } from 'astro:assets';
+import { DEMO_VIDEO, SCENES, sceneLabel } from '../data/scenes';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { fmtTime } from '../lib/inline';
+
+interface Props { lang: Lang; poster: ImageMetadata; label: string; caption: string }
+const { lang, poster, label, caption } = Astro.props;
+const t = useTranslations(lang);
+const posterImg = await getImage({ src: poster, width: 1280, format: 'webp', quality: 70 });
+---
+<div class="player">
+  <video
+    id="demo-video"
+    aria-label={label}
+    poster={posterImg.src}
+    muted
+    loop
+    playsinline
+    controls
+    preload="metadata"
+  >
+    <source src={DEMO_VIDEO.src} type={DEMO_VIDEO.type} />
+    {t('video.fallback')}
+  </video>
+</div>
+<div class="chapters" role="group" aria-label={t('video.scenes')}>
+  {SCENES.map((s) => (
+    <button type="button" data-scene={s.t} aria-controls="demo-video" class={s.mine ? 'mine' : undefined}>
+      <span class="tm">{fmtTime(s.t)}</span>{sceneLabel(s, lang)}
+      {s.mine && <span class="sr-only"> {t('video.mineSr')}</span>}
+    </button>
+  ))}
+</div>
+<p class="vcap">
+  {caption}<span class="legend"><span class="dot" aria-hidden="true"></span>{t('video.mineLegend')}</span>
+</p>
+
+<script>
+  // 장면 이동, 현재 장면 표시, 화면에 들어오면 음소거 자동 재생, 나가면 멈춤, 동작 줄이기 설정 존중
+  const video = document.querySelector<HTMLVideoElement>('#demo-video');
+  if (video) {
+    const v = video;
+    const scenes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scene]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const play = () => v.play().catch(() => {});
+    const go = (button: HTMLButtonElement) => {
+      const { scene, jump } = button.dataset;
+      const rect = v.getBoundingClientRect();
+      // 카드에서 왔거나 영상이 가려진 경우에만 이동한다. 장면을 연달아 고를 땐 버튼에 초점을 유지한다.
+      if (jump !== undefined || rect.top < 0 || rect.bottom > window.innerHeight) {
+        const fits = button.getBoundingClientRect().bottom - rect.top + 20 <= window.innerHeight;
+        const focusVideo = jump !== undefined || !fits;
+        if (focusVideo) v.focus({ preventScroll: true });
+        v.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: focusVideo ? 'center' : 'start' });
+      }
+      v.currentTime = Number(scene ?? jump);
+      play();
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-scene], [data-jump]').forEach((button) => {
+      button.addEventListener('click', () => go(button));
+    });
+
+    const mark = () => {
+      let cur = 0;
+      scenes.forEach((b, i) => {
+        if (v.currentTime >= Number(b.dataset.scene)) cur = i;
+      });
+      scenes.forEach((b, i) => {
+        b.classList.toggle('on', i === cur);
+        if (i === cur) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+    };
+    v.addEventListener('timeupdate', mark);
+    mark();
+
+    // 자동 재생은 첫 진입과 화면 밖에서 멈춘 경우에만 허용한다. 수동 정지는 유지한다.
+    let canAutoPlay = true;
+    v.addEventListener('play', () => { canAutoPlay = false; });
+    reduce.addEventListener('change', (event) => {
+      if (event.matches) {
+        canAutoPlay = false;
+        v.pause();
+      }
+    });
+    if ('IntersectionObserver' in window) {
+      const threshold = 0.35;
+      new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting && !v.paused) {
+            canAutoPlay = !reduce.matches;
+            v.pause();
+          } else if (entry.intersectionRatio >= threshold && canAutoPlay && !reduce.matches) {
+            canAutoPlay = false;
+            play();
+          }
+        }
+      }, { threshold: [0, threshold] }).observe(v);
+    }
+  }
+</script>

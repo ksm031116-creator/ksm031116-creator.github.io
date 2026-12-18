@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import DemoVideo from './DemoVideo.astro';
+import Todo from './Todo.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { fmtTime } from '../lib/inline';
+
+interface Props { lang: Lang; feature: CollectionEntry<'home'>['data']['feature'] }
+const { lang, feature: f } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="feature" id="forklift" aria-labelledby="forklift-title">
+  <p class="eyebrow">{t('feature.label')}</p>
+  <h2 id="forklift-title">{f.title}</h2>
+  <p class="pitch">{f.pitch}</p>
+  <p class="fmeta">{f.meta.map((m) => <span>{m}</span>)}</p>
+
+  <DemoVideo lang={lang} poster={f.poster} label={f.videoLabel} caption={f.videoCaption} />
+
+  <div class="stats">
+    {f.stats.map((s) => (
+      <div class="stat"><b>{s.big}</b><span>{s.text}</span></div>
+    ))}
+  </div>
+
+  <h3>{t('feature.mine')}</h3>
+  <div class="cards">
+    {f.cards.map((c) => (
+      <article class="card">
+        <div class="im">
+          <Image
+            src={c.image}
+            alt={c.alt}
+            widths={[360, 720]}
+            sizes="(max-width: 520px) calc(100vw - 56px), (max-width: 860px) 38vw, 340px"
+          />
+        </div>
+        <div class="cb">
+          <div class="tag">{c.tag}</div>
+          <h4>{c.title}</h4>
+          <p>{c.text}</p>
+          <div class="act">
+            {c.jump !== undefined && (
+              <button type="button" data-jump={c.jump} aria-controls="demo-video">
+                <span aria-hidden="true">▶ </span>{t('video.watchAt')} {fmtTime(c.jump)}
+              </button>
+            )}
+            {c.links?.map((l) => (
+              <a href={l.href.startsWith('/') ? localePath(lang, l.href) : l.href}>{l.label}<Todo text={l.todo} /></a>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="note">{f.note}</p>
+
+  <ul class="stack">
+    {f.stack.map((s) => <li>{s}</li>)}
+  </ul>
+  <p class="flinks"><a href={localePath(lang, '/projects/forklift/')}>{t('feature.more')}</a></p>
+</section>

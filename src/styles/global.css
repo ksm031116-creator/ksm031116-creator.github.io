@@ -1,0 +1,186 @@
+/* 디자인 시안의 CSS를 옮긴 것. 바뀐 점은 [변경] 주석으로 표시 */
+:root {
+  --bg: #161616;
+  --ink: #ececec;
+  --sub: #9a9a9a;
+  --line: #2e2e2e;
+  --link: #d9d9d9;
+  --accent: #c9b27a;
+  /* [변경] 시안의 #777·#666(대비 4.04·3.15)을 WCAG AA를 넘는 #858585(4.9)로 */
+  --faint: #858585;
+  --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', Georgia, serif;
+  --sans: 'Pretendard', system-ui, 'Malgun Gothic', sans-serif;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px; line-height: 1.7; word-break: keep-all;
+}
+a { color: var(--link); text-decoration: underline; text-decoration-color: #555; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 70px; }
+
+/* ── 첫 화면: 소개 + 사진 ── */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; }
+.lang { font-family: var(--sans); font-size: 12px; color: var(--sub); margin-bottom: 6px; }
+.lang [aria-current] { color: var(--ink); font-weight: 600; }
+.lang a { color: var(--sub); text-decoration: none; }
+.lang a:hover { color: var(--ink); }
+.lang .off { color: var(--faint); cursor: not-allowed; }
+h1 { font-size: 30px; margin: 0 0 18px; font-weight: 700; line-height: 1.7; }
+.biohead {
+  display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line);
+  font-family: var(--sans); font-size: 12px; color: var(--sub); padding-bottom: 6px; margin-bottom: 14px;
+}
+.biohead button { font: inherit; background: none; border: none; color: var(--sub); cursor: pointer; padding: 0 0 0 12px; }
+.biohead button[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.bio p { margin: 0 0 12px; }
+.bio[hidden] { display: none; }
+.links { font-family: var(--sans); font-size: 13px; margin: 4px 0 8px; }
+.links a { margin-right: 12px; }
+.tofeat {
+  display: inline-block; margin-top: 14px; font-family: var(--sans); font-size: 13px; color: var(--accent); text-decoration: none;
+  border: 1px solid #4a4230; border-radius: 999px; padding: 3px 12px;
+}
+.tofeat:hover { background: #221f17; }
+.photo { position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #1d1d1d; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+
+/* ── 대표 프로젝트: 자율 지게차 ── */
+.feature {
+  margin: 52px 0 10px; padding: 40px 0 46px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.eyebrow { font-family: var(--sans); font-size: 12px; letter-spacing: .12em; color: var(--accent); font-weight: 600; margin: 0; }
+.feature h2 { font-size: 42px; line-height: 1.2; margin: 6px 0 10px; font-weight: 700; }
+.pitch { font-size: 18px; margin: 0 0 8px; max-width: 760px; }
+/* 항목 안에서 줄을 나누지 않고, 줄 첫머리에 남는 구분점은 숨긴다. */
+.fmeta {
+  font-family: var(--sans); font-size: 13px; color: var(--sub); margin: 0;
+  display: flex; flex-wrap: wrap; column-gap: 20px; overflow: hidden;
+}
+.fmeta span { position: relative; }
+.fmeta span + span::before { content: '·'; position: absolute; left: -20px; width: 20px; text-align: center; color: var(--faint); }
+.player { margin: 26px 0 12px; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.player video { width: 100%; height: 100%; display: block; background: #000; scroll-margin-block: 10px; }
+.player video:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chapters button {
+  font-family: var(--sans); font-size: 12.5px; background: #1f1f1f; border: 1px solid #333; color: #ccc;
+  border-radius: 999px; padding: 4px 12px; cursor: pointer;
+}
+.chapters button:hover { border-color: #555; }
+.chapters button.on { border-color: var(--accent); color: #fff; background: #221f17; }
+.chapters .tm { color: #888; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.chapters .mine::after {
+  content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  margin-left: 7px; vertical-align: 1px;
+}
+.vcap {
+  font-family: var(--sans); font-size: 12px; color: var(--faint); margin: 10px 0 0;
+  display: flex; flex-wrap: wrap; column-gap: 12px;
+}
+.vcap .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin: 0 4px 1px 0; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0 36px; }
+.stat { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; }
+.stat b { display: block; font-size: 32px; line-height: 1.25; }
+.stat span { font-family: var(--sans); font-size: 13px; color: var(--sub); }
+
+.feature h3 { font-size: 17px; margin: 0 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card .im { aspect-ratio: 16 / 10; background: #222; }
+.card .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .cb { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+.card h4 { margin: 0 0 6px; font-size: 15.5px; line-height: 1.45; }
+.card .tag { font-family: var(--sans); font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+.card p { margin: 0; color: var(--sub); font-size: 13.5px; flex: 1; }
+.card .act { margin-top: 12px; font-family: var(--sans); font-size: 12.5px; }
+.card .act button { background: none; border: 0; color: var(--accent); padding: 0; cursor: pointer; font: inherit; }
+.card .act a { margin-left: 10px; }
+.note { font-family: var(--sans); font-size: 12px; color: var(--faint); margin: 12px 0 0; }
+.stack { margin: 26px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack li { font-family: var(--sans); font-size: 12px; border: 1px solid #333; color: #bbb; border-radius: 6px; padding: 2px 8px; }
+.flinks { margin: 18px 0 0; font-family: var(--sans); font-size: 13px; }
+.flinks a { margin-right: 14px; }
+
+/* ── 나머지 목록 ── */
+.rest { max-width: 720px; }
+.rest h2 { font-size: 18px; margin: 38px 0 10px; font-weight: 700; }
+ul.rows { list-style: none; margin: 0; padding: 0; }
+ul.rows li { border-top: 1px solid var(--line); padding: 10px 0; }
+ul.rows li:last-child { border-bottom: 1px solid var(--line); }
+.r { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.r .t { font-weight: 600; }
+.r .d { font-family: var(--sans); font-size: 12px; color: var(--sub); white-space: nowrap; }
+.desc { color: var(--sub); font-size: 13.5px; margin-top: 2px; }
+.chip {
+  white-space: nowrap;
+  font-family: var(--sans); font-size: 11px; color: var(--accent); border: 1px solid #4a4230; border-radius: 999px;
+  padding: 0 7px; margin-left: 6px; font-weight: 400;
+}
+ul.rows.thumbs li { display: flex; gap: 18px; align-items: center; padding: 14px 0; }
+.th {
+  flex: none; width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: #222; display: block;
+  text-decoration: none; box-shadow: 0 0 0 1px #2a2a2a;
+}
+.th img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; transition: opacity .15s; }
+.th:hover img { opacity: 1; }
+.rb { flex: 1; min-width: 0; }
+.tile { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.15; }
+.tile .tb { font-size: 20px; font-weight: 700; color: #eee; }
+.tile .ts { font-family: var(--sans); font-size: 10.5px; color: #bbb; margin-top: 6px; }
+.tile.navy { background: linear-gradient(140deg, #1e3346, #1d4a52); }
+.tile.gray { background: linear-gradient(140deg, #2a2a2a, #3d3d3d); }
+.tile.rust { background: linear-gradient(140deg, #43241f, #5e3a27); }
+ul.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+ul.grid li { padding-left: 14px; position: relative; color: var(--sub); font-size: 14px; }
+ul.grid li::before { content: ''; position: absolute; left: 0; top: .75em; width: 5px; height: 5px; background: #666; }
+.rest .after { margin-top: 6px; }
+footer { margin-top: 40px; font-family: var(--sans); font-size: 12px; color: var(--faint); text-align: right; }
+
+/* 시안의 글자와 버튼 모양은 유지하고 여백까지 터치할 수 있게 한다. */
+.biohead button, .card .act button, .chapters button, .links a, .card .act a, .tofeat { position: relative; }
+.biohead button::before, .card .act button::before, .chapters button::before,
+.links a::before, .card .act a::before, .tofeat::before {
+  content: ''; position: absolute; inset: -4px;
+}
+@media (pointer: coarse) {
+  .biohead button { min-width: 44px; text-align: right; }
+  .biohead button::before { inset: -11px 0 -12px; }
+  .card .act button::before { inset: -11px -6px; }
+  .links a::before, .card .act a::before { inset: -12px -5px; }
+  .tofeat::before { inset: -7px 0; }
+  .chapters button { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th img { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .top aside { order: -1; max-width: 200px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { flex-direction: row; }
+  .card .im { width: 38%; aspect-ratio: auto; flex: none; }
+  .feature h2 { font-size: 34px; }
+}
+@media (max-width: 520px) {
+  .stats { grid-template-columns: 1fr; gap: 12px; }
+  .card { flex-direction: column; }
+  .card .im { width: auto; aspect-ratio: 16 / 10; }
+  ul.grid { grid-template-columns: 1fr; }
+  ul.rows.thumbs li { gap: 14px; align-items: flex-start; }
+  .th { width: 72px; height: 72px; }
+  .tile .tb { font-size: 15px; }
+  .tile .ts { display: none; }
+  .r { flex-direction: column; gap: 0; }
+}

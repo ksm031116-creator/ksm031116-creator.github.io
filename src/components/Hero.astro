@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import LangSwitch from './LangSwitch.astro';
+import { SITE } from '../config';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { inline } from '../lib/inline';
+
+interface Props { lang: Lang; home: CollectionEntry<'home'>['data'] }
+const { lang, home } = Astro.props;
+const t = useTranslations(lang);
+---
+<header class="top">
+  <div>
+    <LangSwitch lang={lang} path="/" />
+    <h1>{home.name}</h1>
+    <div class="biohead">
+      <span id="bio-label">{t('bio.label')}</span>
+      <span role="group" aria-labelledby="bio-label">
+        <button type="button" data-bio="short" aria-pressed="true" aria-controls="bio-short">{t('bio.short')}</button>
+        <button type="button" data-bio="long" aria-pressed="false" aria-controls="bio-long">{t('bio.long')}</button>
+      </span>
+    </div>
+    <div class="bio" id="bio-short">
+      {home.bio.short.map((para) => <p set:html={inline(para)} />)}
+    </div>
+    <div class="bio" id="bio-long" hidden>
+      {home.bio.long.map((para) => <p set:html={inline(para)} />)}
+    </div>
+    <p class="links">
+      {SITE.email && <a href={`mailto:${SITE.email}`}>Email</a>}
+      {SITE.cv && <a href={SITE.cv}>CV</a>}
+      <a href={SITE.github} target="_blank" rel="me noopener">GitHub</a>
+    </p>
+    <a class="tofeat" href="#forklift"><span aria-hidden="true">▶ </span>{t('hero.toFeature')}</a>
+  </div>
+  <aside>
+    <div class="photo">
+      <Image
+        src={home.photo}
+        alt={home.photoAlt}
+        widths={[240, 413]}
+        sizes="(max-width: 860px) 200px, 240px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </aside>
+</header>
+
+<script>
+  // 소개 짧게/길게 전환
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-bio]'));
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-pressed', String(on));
+        const panel = document.getElementById(`bio-${b.dataset.bio}`);
+        if (panel) panel.hidden = !on;
+      });
+    }),
+  );
+</script>

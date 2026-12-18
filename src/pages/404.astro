@@ -1,0 +1,15 @@
+---
+// GitHub Pages는 404 페이지를 하나만 쓰므로 한국어·영어를 함께 둔다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations } from '../i18n/ui';
+
+const ko = useTranslations('ko');
+---
+<BaseLayout lang="ko" title={`404 — ${ko('notFound.title')}`} description={ko('notFound.title')} path="/404/" author="권승민" noindex>
+  <main>
+    <h1>404</h1>
+    <p>{ko('notFound.title')}</p>
+    <p lang="en">Page not found.</p>
+    <p><a href="/">{ko('notFound.home')}</a> · <a href="/" lang="en">Home</a></p>
+  </main>
+</BaseLayout>

@@ -1,0 +1,9 @@
+---
+// [미정] 표시. 개발 서버(npm run dev)에서만 보이고 배포 빌드(npm run build)에는 들어가지 않는다.
+// 스타일시트와 상관없이 눈에 띄도록 인라인 스타일을 쓴다(개발 화면 전용).
+interface Props { text?: string }
+const { text } = Astro.props;
+const style =
+  'font:11px/1.6 system-ui,sans-serif;color:#1a1a1a;background:#f2d15c;border-radius:4px;padding:0 6px;margin-left:6px;white-space:nowrap';
+---
+{import.meta.env.DEV && text && <span class="todo" style={style}>TODO: {text}</span>}

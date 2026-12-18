@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Todo from './Todo.astro';
+
+interface Props { work: CollectionEntry<'works'>; thumbs: boolean }
+const { work, thumbs } = Astro.props;
+const w = work.data;
+const ext = { target: '_blank', rel: 'noopener' };
+// 비공개 저장소(urlNotPublic)는 배포 빌드에서 링크를 걸지 않는다.
+const url = w.urlNotPublic && !import.meta.env.DEV ? undefined : w.url;
+const right = w.kind === 'wip' ? w.status : w.date;
+const chip = w.kind !== 'wip' ? w.status : undefined;
+// 썸네일 링크는 제목 링크와 같은 곳이라 키보드·화면 낭독기에서는 건너뛴다.
+const ThumbTag = url ? 'a' : 'div';
+const thumbAttrs = url ? { href: url, ...ext, tabindex: -1, 'aria-hidden': 'true' } : {};
+---
+<li>
+  {thumbs && (
+    <ThumbTag class="th" {...thumbAttrs}>
+      {w.thumb ? (
+        <Image src={w.thumb} alt={w.thumbAlt ?? ''} width={96} height={96} densities={[1, 2]} />
+      ) : w.tile ? (
+        <div class={`tile ${w.tile.tone}`} aria-hidden="true">
+          <span class="tb" set:html={w.tile.big.split('\n').map((s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>')} />
+          {w.tile.small && <span class="ts">{w.tile.small}</span>}
+        </div>
+      ) : null}
+    </ThumbTag>
+  )}
+  <div class="rb">
+    <div class="r">
+      <span class="t">
+        {url ? <a href={url} {...ext}>{w.title}</a> : w.title}
+        {chip && <span class="chip">{chip}</span>}
+        <Todo text={w.todo} />
+      </span>
+      {right && <span class="d">{right}</span>}
+    </div>
+    {w.summary && <div class="desc">{w.summary}</div>}
+  </div>
+</li>

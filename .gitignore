@@ -1,0 +1,12 @@
+# 사용자 제공 자료 (배포·커밋 제외)
+handoff/
+
+# Astro / Node
+node_modules/
+dist/
+.astro/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/

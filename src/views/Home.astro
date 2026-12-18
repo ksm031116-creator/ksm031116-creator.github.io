@@ -1,0 +1,70 @@
+---
+// 메인 페이지 본문. pages/index.astro(ko)와 pages/en/index.astro(en)가 같이 쓴다.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Feature from '../components/Feature.astro';
+import WorkRow from '../components/WorkRow.astro';
+import Todo from '../components/Todo.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; title: string; description: string }
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+
+// 그 언어의 내용(home/en.yaml)이 아직 없으면 한국어로 대체한다.
+const homes = await getCollection('home');
+const entry = homes.find((e) => e.id === lang) ?? homes.find((e) => e.id === 'ko');
+if (!entry) throw new Error('src/content/home/ko.yaml 이 없습니다');
+const home = entry.data;
+
+// 그 언어의 항목이 아직 없으면(영어 초안 전) 한국어 항목으로 대체한다.
+const inLang = (l: Lang) => getCollection('works', (e) => e.id.startsWith(`${l}/`));
+let works = await inLang(lang);
+if (works.length === 0 && lang !== 'ko') works = await inLang('ko');
+works.sort((a, b) => a.data.order - b.data.order);
+const byKind = (k: 'research' | 'project' | 'wip') => works.filter((w) => w.data.kind === k);
+---
+<BaseLayout lang={lang} title={title} description={description} path="/" author={home.name}>
+  <Hero lang={lang} home={home} />
+  <main>
+    <Feature lang={lang} feature={home.feature} />
+
+    <div class="rest">
+      <section aria-labelledby="sec-research">
+        <h2 id="sec-research">{t('section.research')}</h2>
+        <ul class="rows thumbs">{byKind('research').map((w) => <WorkRow work={w} thumbs />)}</ul>
+      </section>
+
+      <section aria-labelledby="sec-projects">
+        <h2 id="sec-projects">{t('section.projects')}</h2>
+        <ul class="rows thumbs">{byKind('project').map((w) => <WorkRow work={w} thumbs />)}</ul>
+      </section>
+
+      <section aria-labelledby="sec-wip">
+        <h2 id="sec-wip">{t('section.wip')}</h2>
+        <ul class="rows">{byKind('wip').map((w) => <WorkRow work={w} thumbs={false} />)}</ul>
+        <p class="desc after">{home.wipNote}</p>
+      </section>
+
+      <section aria-labelledby="sec-activities">
+        <h2 id="sec-activities">{t('section.activities')}</h2>
+        <ul class="grid">
+          {home.activities.items.map((a) => (
+            <li>{a.text}{a.date && ` (${a.date})`}<Todo text={a.todo} /></li>
+          ))}
+        </ul>
+        <p class="desc after">{home.activities.footnote}</p>
+      </section>
+
+      <section aria-labelledby="sec-certs">
+        <h2 id="sec-certs">{t('section.certs')}</h2>
+        <ul class="grid">
+          {home.certs.map((c) => (
+            <li>{c.name}{c.date && ` (${c.date})`}<Todo text={c.todo} /></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

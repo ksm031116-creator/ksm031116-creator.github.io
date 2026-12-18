@@ -1,0 +1,49 @@
+---
+// 자율 지게차 상세 페이지 뼈대. pages/projects/forklift.astro(ko)와 pages/en/projects/forklift.astro(en)가 같이 쓴다.
+// 지금은 절 순서·앵커만 있다. 본문·그림·장면 버튼은 이후에 채운다.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import Todo from '../components/Todo.astro';
+import { FORKLIFT_SECTIONS, sectionTitle } from '../data/forklift';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// 그 언어의 내용(home/en.yaml)이 아직 없으면 한국어로 대체한다.
+const homes = await getCollection('home');
+const entry = homes.find((e) => e.id === lang) ?? homes.find((e) => e.id === 'ko');
+if (!entry) throw new Error('src/content/home/ko.yaml 이 없습니다');
+const home = entry.data;
+const f = home.feature;
+
+// 아직 쓰지 않은 절(pending)은 개발 서버에서만 보인다.
+const sections = FORKLIFT_SECTIONS.filter((s) => import.meta.env.DEV || !s.pending);
+const path = '/projects/forklift/';
+---
+<BaseLayout lang={lang} title={`${f.title} — ${home.name}`} description={f.pitch} path={path} author={home.name}>
+  <header>
+    <LangSwitch lang={lang} path={path} />
+    <p><a href={localePath(lang, '/')}>{t('detail.back')}</a></p>
+    <p class="eyebrow">{t('feature.label')}</p>
+    <h1>{f.title}</h1>
+    <p class="pitch">{f.pitch}</p>
+    <p class="fmeta">{f.meta.map((m) => <span>{m}</span>)}</p>
+  </header>
+  <main>
+    <nav aria-labelledby="toc-title">
+      <h2 id="toc-title">{t('detail.toc')}</h2>
+      <ol>
+        {sections.map((s) => <li><a href={`#${s.id}`}>{sectionTitle(s, lang)}</a></li>)}
+      </ol>
+    </nav>
+    {sections.map((s) => (
+      <section id={s.id} aria-labelledby={`${s.id}-title`}>
+        <h2 id={`${s.id}-title`}>{sectionTitle(s, lang)}</h2>
+        <Todo text={s.pending ?? '상세 페이지 본문 작성 예정'} />
+      </section>
+    ))}
+  </main>
+</BaseLayout>

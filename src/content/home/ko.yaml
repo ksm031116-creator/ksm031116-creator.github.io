@@ -1,0 +1,77 @@
+# 메인 페이지 한국어 문구 (기준본). 영어는 en.yaml
+name: 권승민
+photo: ../../assets/profile/profile.jpg
+photoAlt: 권승민 프로필 사진
+
+bio:
+  short:
+    - 제닉스 산학협력 **자율 지게차** 과제에서 LiDAR SLAM·자율 주행과 팔레트 인식을 맡은 호서대학교 컴퓨터공학부 3학년, NCLab 학부연구생입니다. 사이버 보안 평가 연구에도 참여하고, 웹·앱 서비스도 직접 만듭니다.
+  long:
+    - 2026년 3월부터 NETWORKCLOUD LAB(NCLab)에서 학부연구생으로 일하고 있습니다.
+    - 제닉스 산학협력 자율 지게차 과제에서는 2D LiDAR 기반 SLAM과 자율 주행을 맡았고, 팔레트 인식 데이터셋과 접근 제어기를 만들었습니다. 이 과정에서 쓴 비대칭 풋프린트 설계로 한국정보보호학회 충청지부 학술대회에서 1저자 포스터를 발표했습니다.
+    - KISA 주관 사이버 복원력 과제에서는 공격 시나리오의 IoC를 정리하고 실제 사건 보고서와 대조했습니다. 수업과 개인 시간에는 검색엔진 웹서비스, 한국어 학습 앱 같은 서비스를 만듭니다.
+
+feature:
+  title: 자율 지게차
+  pitch: 카메라와 LiDAR로 지도를 만들어 스스로 주행하고, 팔레트를 찾아 포크를 끼우는 소형 물류 로봇
+  meta: [제닉스 산학협력 과제, "2026.04 – 11", Ghost LiDAR 팀, 학부 참여연구원]
+  videoLabel: Ghost LiDAR 팀 자율 지게차 시연 영상
+  videoCaption: Ghost LiDAR 팀 시연 영상 · 4분 28초 · 소리 없음
+  poster: ../../assets/forklift/video_poster.jpg
+  stats:
+    - big: 1저자
+      text: 학회 포스터 발표 · 한국정보보호학회 충청지부 2026
+    - big: 1,094장
+      text: 직접 만든 팔레트 인식 데이터셋 (13개 각도 촬영)
+    - big: 32 cm
+      text: 좁은 통로 통과와 충돌 방지를 함께 달성한 풋프린트
+  cards:
+    - tag: 팀 공식 담당
+      title: 2D LiDAR SLAM · 자율 주행
+      image: ../../assets/forklift/card_slam.jpg
+      alt: AMCL 위치 추정 지도
+      text: 회전마다 223~227개로 달라지는 LiDAR 점 수 때문에 SLAM이 스캔을 거부하던 문제를 스캔 정규화 노드로 해결하고, slam_toolbox·AMCL·Nav2로 자율 탐색과 목적지 주행을 구현했습니다.
+      jump: 82
+    - tag: 컴퓨터 비전
+      title: 팔레트 인식 · RGB 접근
+      image: ../../assets/forklift/card_pallet.jpg
+      alt: YOLOv8 팔레트·구멍 인식 결과
+      text: 13개 각도에서 촬영해 팔레트·좌우 구멍 데이터셋 1,094장을 만들고 YOLOv8을 학습했습니다. RGB 키포인트로 팔레트 자세를 추정해 접근·인계하는 제어기를 실기 테스트로 고쳐 나갔습니다.
+      jump: 0
+    - tag: 1저자 논문
+      title: 비대칭 다각형 풋프린트 설계
+      image: ../../assets/forklift/card_footprint.jpg
+      alt: 비대칭 다각형 풋프린트 도식
+      text: 원형 풋프린트는 앞쪽 포크를 덮지 못해 충돌했습니다. 전방만 늘린 6꼭짓점 풋프린트로 Gazebo와 실물에서 충돌 방지와 폭 32 cm 통로 통과를 함께 달성했습니다.
+      links:
+        # 공개 결정됨(2026-12-18). PDF 파일을 받으면 public/papers/ 에 넣고 href를 바꾼다.
+        - label: 포스터
+          href: /projects/forklift/#footprint
+          todo: 포스터 PDF 받으면 연결
+        - label: 논문
+          href: /projects/forklift/#footprint
+          todo: 논문 PDF 받으면 연결
+  note: 도킹 장면의 ToF 정렬·포크 삽입은 팀원이 맡은 부분입니다.
+  stack: [ROS 2, slam_toolbox, AMCL, Nav2, explore_lite, YOLOv8, OpenCV solvePnP, ToF RGB-D 카메라, TurtleBot3, Raspberry Pi 4, Gazebo]
+
+wipNote: 계속 추가할 예정입니다.
+
+activities:
+  items:
+    - text: 현장실습 — 주식회사 아토링크
+      todo: 현장실습 기간 미정
+    - { text: AI·SW인재페스티벌 참가, date: "2026.11" }
+    - { text: AX융합캠프·AI창의과학부스 봉사, date: "2026.11" }
+    - { text: NCLab 모집 포스터 제작, date: "2026.10" }
+    - { text: 산학협력페스티벌 우수작품 팀 수상*, date: "2026" }
+    - { text: 연구실 Git 세미나 발표, date: "2026.09" }
+    - { text: 공급망보안워크숍 참가, date: "2026.06" }
+    - { text: "논문 세미나 발표 — kTLS, 보안 복원력", date: "2026.03" }
+  footnote: "* 본인은 소속 사업이 달라 수상자 명단 미포함"
+
+certs:
+  - { name: 정보기기운용기능사, date: "2021.07" }
+  - { name: 전자기기기능사, date: "2021.07" }
+  - { name: 지게차운전기능사, date: "2024.06" }
+  - { name: 네트워크관리사 2급 (기한 만료), todo: 취득 연월 미정 }
+  - { name: 인공지능 활용 전문가 (민간), todo: 취득 연월 미정 }
