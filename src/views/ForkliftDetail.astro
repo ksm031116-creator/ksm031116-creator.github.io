@@ -1,49 +1,146 @@
 ---
-// 자율 지게차 상세 페이지 뼈대. pages/projects/forklift.astro(ko)와 pages/en/projects/forklift.astro(en)가 같이 쓴다.
-// 지금은 절 순서·앵커만 있다. 본문·그림·장면 버튼은 이후에 채운다.
-import { getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LangSwitch from '../components/LangSwitch.astro';
+import DemoVideo from '../components/DemoVideo.astro';
+import Figure from '../components/StudyFigure.astro';
 import Todo from '../components/Todo.astro';
 import { FORKLIFT_SECTIONS, sectionTitle } from '../data/forklift';
 import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import robot from '../assets/forklift/figures/robot_photo.jpg';
+import pipeline from '../assets/forklift/figures/slam_pipeline.png';
+import dimensions from '../assets/forklift/figures/robot_dimensions.png';
+import diagram from '../assets/forklift/figures/footprint_diagram.png';
+import collision from '../assets/forklift/figures/collision_monitor.png';
+import validation from '../assets/forklift/figures/yolo_val_batch.jpg';
+import { SCENES, sceneLabel } from '../data/scenes';
+import { fmtTime, inline } from '../lib/inline';
+import * as ko from '../content/forklift/ko.md';
+import * as en from '../content/forklift/en.md';
+import '../styles/forklift.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
-// 그 언어의 내용(home/en.yaml)이 아직 없으면 한국어로 대체한다.
-const homes = await getCollection('home');
-const entry = homes.find((e) => e.id === lang) ?? homes.find((e) => e.id === 'ko');
-if (!entry) throw new Error('src/content/home/ko.yaml 이 없습니다');
-const home = entry.data;
-const f = home.feature;
-
-// 아직 쓰지 않은 절(pending)은 개발 서버에서만 보인다.
-const sections = FORKLIFT_SECTIONS.filter((s) => import.meta.env.DEV || !s.pending);
+const entry = await getEntry('home', lang);
+if (!entry) throw new Error(`Missing home: ${lang}`);
+const { name, feature: f } = entry.data;
+const { frontmatter: copy, Content: Dataset } = { ko, en }[lang];
+const fp = copy.footprint;
+// 장면 표에서 지도 생성과 목적지 주행에 해당하는 두 장면을 사용한다.
+const navigationScenes = SCENES.slice(2, 4);
+const [project, , team, position] = f.meta;
+const facts = [[project, copy.period], [team, copy.team], [position, copy.role]];
+const sections = FORKLIFT_SECTIONS.filter(s => import.meta.env.DEV || !s.pending);
 const path = '/projects/forklift/';
+const back = localePath(lang, '/');
 ---
-<BaseLayout lang={lang} title={`${f.title} — ${home.name}`} description={f.pitch} path={path} author={home.name}>
-  <header>
-    <LangSwitch lang={lang} path={path} />
-    <p><a href={localePath(lang, '/')}>{t('detail.back')}</a></p>
-    <p class="eyebrow">{t('feature.label')}</p>
-    <h1>{f.title}</h1>
-    <p class="pitch">{f.pitch}</p>
-    <p class="fmeta">{f.meta.map((m) => <span>{m}</span>)}</p>
-  </header>
-  <main>
-    <nav aria-labelledby="toc-title">
-      <h2 id="toc-title">{t('detail.toc')}</h2>
-      <ol>
-        {sections.map((s) => <li><a href={`#${s.id}`}>{sectionTitle(s, lang)}</a></li>)}
-      </ol>
-    </nav>
-    {sections.map((s) => (
-      <section id={s.id} aria-labelledby={`${s.id}-title`}>
-        <h2 id={`${s.id}-title`}>{sectionTitle(s, lang)}</h2>
-        <Todo text={s.pending ?? '상세 페이지 본문 작성 예정'} />
-      </section>
-    ))}
+<BaseLayout lang={lang} title={`${f.title} — ${name}`} description={f.pitch} path={path} author={name}>
+  <main class="study">
+    <header class="study-nav" id="start">
+      <a href={back}>{t('detail.back')}</a>
+      <LangSwitch lang={lang} path={path} />
+    </header>
+    <section id="overview" class="study-hero" aria-labelledby="case-title">
+      <div>
+        <p class="eyebrow">{t('feature.label')}</p>
+        <h1 id="case-title">{f.title}</h1>
+        <p class="pitch">{f.pitch}</p>
+        <dl class="project-info">
+          {facts.map(([label, value]) => (
+            <div><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <a class="tofeat" href="#demo"><span aria-hidden="true">▶ </span>{t('hero.toFeature')}</a>
+      </div>
+      <Figure src={robot} description={copy.robot} cover />
+    </section>
+    <div class="case-columns">
+      <nav class="contents" aria-label={t('detail.toc')}>
+        <h2>{t('detail.toc')}</h2>
+        <ol>{sections.map(s => <li><a href={`#${s.id}`}>{sectionTitle(s, lang)}</a></li>)}</ol>
+      </nav>
+      <div class="chapters-body">
+        <div id="demo">
+          <DemoVideo lang={lang} poster={f.poster} label={f.videoLabel} caption={f.videoCaption} />
+        </div>
+        {sections.slice(1).map(s => (
+          <section class="chapter" id={s.id} aria-labelledby={`${s.id}-title`}>
+            <h2 id={`${s.id}-title`}>{sectionTitle(s, lang)}</h2>
+            {(s.id === 'role' || s.id === 'system') && (
+              <dl class="specs">
+                {(s.id === 'role' ? copy.roles : copy.system).map(([term, description]: string[]) => (
+                  <div><dt>{term}</dt><dd>{description}</dd></div>
+                ))}
+              </dl>
+            )}
+            {s.id === 'system' && <Figure src={pipeline} description={copy.pipeline} />}
+            {s.id === 'slam' && (
+              <>
+                {copy.slam.map((paragraph: string) => <p set:html={inline(paragraph)} />)}
+                <div class="scene-links">
+                  {navigationScenes.map(scene => (
+                    <button type="button" data-jump={scene.t} aria-controls="demo-video">
+                      <span aria-hidden="true">▶</span> {fmtTime(scene.t)} · {sceneLabel(scene, lang)}
+                    </button>
+                  ))}
+                </div>
+                <Todo text="지도 그림 추가 여부 미정" />
+              </>
+            )}
+            {s.id === 'footprint' && (
+              <>
+                <div class="publication">
+                  <cite>{copy.publication.title}</cite>
+                  <span>{name} {copy.publication.credit}</span>
+                  <span>{copy.publication.event}</span>
+                  {f.cards.flatMap(card => card.links ?? []).map(link => <Todo text={link.todo} />)}
+                </div>
+                <p>{fp.problem}</p>
+                <Figure src={dimensions} description={fp.dimensions} />
+                <p set:html={inline(fp.method)} />
+                <div class="geometry-pair">
+                  <Figure src={diagram} description={fp.diagram} />
+                  <Figure src={collision} description={fp.collision} />
+                </div>
+                <p set:html={inline(fp.result)} />
+                <h3>{fp.clearance}</h3>
+                <dl class="clearance">
+                  {fp.margins.map(([label, value]: string[]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+              </>
+            )}
+            {s.id === 'dataset' && (
+              <>
+                <Dataset />
+                <Figure src={validation} description={copy.validation} />
+              </>
+            )}
+            {s.id === 'controller' && (
+              <table class="trial-log" aria-labelledby="controller-title" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">{copy.columns.map((label: string) => <th scope="col" role="columnheader">{label}</th>)}</tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {copy.attempts.map(([date, stage, change, outcome]: string[]) => (
+                    <tr role="row">
+                      <th scope="row" role="rowheader">{date}</th>
+                      <td role="cell">{stage}</td>
+                      <td role="cell"><span aria-hidden="true">{copy.columns[2]}</span>{change}</td>
+                      <td role="cell"><span aria-hidden="true">{copy.columns[3]}</span>{outcome}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <Todo text={s.pending} />
+          </section>
+        ))}
+        <div class="study-nav end-links">
+          <a href={back}>{t('detail.back')}</a>
+          <a href="#start">↑ {f.title}</a>
+        </div>
+      </div>
+    </div>
   </main>
 </BaseLayout>

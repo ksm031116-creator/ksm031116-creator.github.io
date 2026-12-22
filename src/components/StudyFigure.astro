@@ -1,0 +1,39 @@
+---
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  description: string;
+  cover?: boolean;
+}
+const { src, description, cover = false } = Astro.props;
+const width = Math.min(src.width, cover ? 1500 : 1920);
+const zoom = await getImage({ src, width, format: 'webp', quality: 90 });
+const sizes = cover
+  ? '(max-width: 520px) calc(100vw - 56px), (max-width: 860px) 100vw, 320px'
+  : '(max-width: 860px) calc(100vw - 56px), 758px';
+---
+<figure class:list={['illustration', { cover }]}>
+  <a href={zoom.src}>
+    <Image src={src} widths={[360, 640, 800, 1200, 1600].filter(n => n < width).concat(width)} sizes={sizes}
+      format="webp" quality={85} alt={description} loading={cover ? 'eager' : 'lazy'} />
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6" />
+    </svg>
+  </a>
+  {!cover && <figcaption>{description}</figcaption>}
+</figure>
+<style>
+  figure { margin: 24px 0 0; min-width: 0; }
+  a { display: block; position: relative; border-radius: 10px; cursor: zoom-in; }
+  img { width: 100%; height: auto; display: block; border-radius: inherit; }
+  svg { position: absolute; right: 0; top: calc(100% + 3px); padding: 7px; color: var(--sub); border-radius: 50%; }
+  a:is(:hover,:focus-visible) svg { color: var(--accent); }
+  figcaption { font: 13px/1.6 var(--sans); color: var(--sub); margin-top: 9px; padding-right: 34px; }
+  .cover { margin: 0; }
+  .cover img { aspect-ratio: 1; object-fit: cover; object-position: 50% 63%; }
+  .cover svg { top: 8px; right: 8px; background: #161616cc; color: #fff; }
+  @media (max-width:860px) {
+    .cover { max-width: 460px; }
+  }
+</style>
