@@ -1,0 +1,37 @@
+# GitHub Pages 배포. Astro 공식 워크플로를 따른다: https://docs.astro.build/en/guides/deploy/github/
+name: Deploy to GitHub Pages
+
+on:
+  # main 브랜치에 push할 때마다 실행
+  push:
+    branches: [ main ]
+  # GitHub의 Actions 탭에서 직접 실행할 수도 있다
+  workflow_dispatch:
+
+# 저장소를 읽고 Pages에 배포하는 데 필요한 권한
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v7
+      - name: Install, build, and upload your site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    # 저장소가 비공개인 동안에는 빌드까지만 확인하고 배포는 건너뛴다.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
