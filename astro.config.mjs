@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import pruneFonts from './integrations/prune-fonts.mjs';
 
 export default defineConfig({
   site: 'https://ksm031116-creator.github.io',
@@ -15,7 +16,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'ko', locales: { ko: 'ko-KR', en: 'en-US' } },
+      // 각 페이지 <head>의 hreflang(ko, en)과 같은 값을 쓴다.
+      i18n: { defaultLocale: 'ko', locales: { ko: 'ko', en: 'en' } },
     }),
+    // 빌드 결과에서 쓰지 않는 글꼴 조각을 뺀다(개발 서버에는 영향 없음).
+    pruneFonts(),
   ],
 });

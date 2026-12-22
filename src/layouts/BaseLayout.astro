@@ -24,6 +24,7 @@ const t = useTranslations(lang);
 const canonical = new URL(localePath(lang, path), SITE.url).href;
 const alternates = SITE.liveLocales.map((l) => ({ l, href: new URL(localePath(l, path), SITE.url).href }));
 const showDraft = lang === 'en' && SITE.showEnglishDraftNotice;
+const ogLocale = { ko: 'ko_KR', en: 'en_US' } as const;
 const socialImage = noindex ? null : new URL(
   `/og/${path === '/projects/forklift/' ? 'forklift' : 'home'}-${lang}.jpg`, SITE.url,
 ).href;
@@ -58,8 +59,9 @@ const updated = `${p.year}.${p.month}`;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {!noindex && alternates.filter(({ l }) => l !== lang).map(({ l }) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     {socialImage && (
       <>
         <meta property="og:image" content={socialImage} />
@@ -78,7 +80,7 @@ const updated = `${p.year}.${p.month}`;
   </head>
   <body>
     <div class="wrap">
-      {showDraft && <p class="draft-notice" lang="en">{t('draft.notice')}</p>}
+      {showDraft && <aside class="draft-notice" lang="en" aria-label={t('draft.label')}>{t('draft.notice')}</aside>}
       <slot />
       <footer>© {SITE.copyrightYear} {author} · {t('footer.updated')} {updated}</footer>
     </div>

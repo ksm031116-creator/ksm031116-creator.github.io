@@ -24,6 +24,8 @@ const ko = {
   'section.certs': '자격증',
   'footer.updated': '최종 수정',
   'draft.notice': 'This English version is a draft.',
+  /** 초안 안내 영역의 이름(화면 낭독기용, 화면에는 보이지 않음) */
+  'draft.label': 'Notice',
   'detail.back': '← 첫 화면으로',
   'detail.toc': '목차',
   'notFound.title': '페이지를 찾을 수 없습니다',

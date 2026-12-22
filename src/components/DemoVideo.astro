@@ -86,9 +86,15 @@ const posterImg = await getImage({ src: poster, width: 1280, format: 'webp', qua
     });
     if ('IntersectionObserver' in window) {
       const threshold = 0.35;
+      // 관찰자의 알림은 한 박자 늦게 온다. 그 사이 장면 버튼으로 영상이 다시 화면에 들어왔다면 멈추지 않는다.
+      const onScreen = () => {
+        const rect = v.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+      };
       new IntersectionObserver((entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting && !v.paused) {
+            if (onScreen()) continue;
             canAutoPlay = !reduce.matches;
             v.pause();
           } else if (entry.intersectionRatio >= threshold && canAutoPlay && !reduce.matches) {
