@@ -24,6 +24,12 @@ const t = useTranslations(lang);
 const canonical = new URL(localePath(lang, path), SITE.url).href;
 const alternates = SITE.liveLocales.map((l) => ({ l, href: new URL(localePath(l, path), SITE.url).href }));
 const showDraft = lang === 'en' && SITE.showEnglishDraftNotice;
+const socialImage = noindex ? null : new URL(
+  `/og/${path === '/projects/forklift/' ? 'forklift' : 'home'}-${lang}.jpg`, SITE.url,
+).href;
+const socialAlt = lang === 'ko'
+  ? `${title} · Ghost LiDAR 팀 자율 지게차 실물 사진`
+  : `${title} · Photo of Team Ghost LiDAR’s autonomous forklift`;
 
 // 꼬리말 '최종 수정' = 빌드한 날짜(한국 시간)
 const p = Object.fromEntries(
@@ -40,6 +46,9 @@ const updated = `${p.year}.${p.month}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#161616" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={author} />
@@ -51,6 +60,20 @@ const updated = `${p.year}.${p.month}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+    {socialImage && (
+      <>
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={socialAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage} />
+        <meta name="twitter:image:alt" content={socialAlt} />
+      </>
+    )}
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

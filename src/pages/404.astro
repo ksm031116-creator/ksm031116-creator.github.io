@@ -1,15 +1,82 @@
 ---
-// GitHub Pages는 404 페이지를 하나만 쓰므로 한국어·영어를 함께 둔다.
+// GitHub Pages는 404 페이지를 하나만 쓰므로 두 언어의 홈으로 바로 연결한다.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { useTranslations } from '../i18n/ui';
+import { localePath, useTranslations } from '../i18n/ui';
 
 const ko = useTranslations('ko');
+const en = useTranslations('en');
 ---
 <BaseLayout lang="ko" title={`404 — ${ko('notFound.title')}`} description={ko('notFound.title')} path="/404/" author="권승민" noindex>
-  <main>
-    <h1>404</h1>
-    <p>{ko('notFound.title')}</p>
-    <p lang="en">Page not found.</p>
-    <p><a href="/">{ko('notFound.home')}</a> · <a href="/en/" lang="en">Home</a></p>
+  <header class="signature">
+    <img src="/favicon.svg" width="38" height="38" alt="" />
+    권승민 <span>포트폴리오</span>
+  </header>
+  <main class="missing">
+    <svg class="signal" viewBox="0 0 480 232" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="four" fill="currentColor" fill-rule="evenodd"
+          d="M93 34h13v110h27v10h-27v35l21 3v6H58v-6l22-3v-35H5v-9zm-13 28-64 82h64z" />
+      </defs>
+      <use href="#four" />
+      <use href="#four" x="342" />
+      <g transform="translate(240 116)">
+        <g stroke="#76694d">
+          <circle r="92" stroke-dasharray="1.5 5.723" stroke-width="2" />
+          <path d="M0 -105v34M0 71v34M-105 0h34M71 0h34" />
+        </g>
+        <circle r="81" stroke="var(--accent)" stroke-width="2" />
+        <path d="M-81 0A81 81 0 0 1 0 -81" stroke="var(--accent)" stroke-width="5" />
+        <circle cy="-81" r="5" fill="var(--accent)" />
+        <g stroke="#464238"><circle r="53"/><circle r="27"/></g>
+        <path d="M-39 37h15q9 0 9-9V10Q-15 0-5 0H23q10 0 10-10v-15" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round" />
+        <circle cx="-40" cy="37" r="5" fill="var(--accent)" />
+        <path d="M26 -47l14 14m-14 0 14-14" stroke="var(--ink)" stroke-width="3.5" />
+      </g>
+    </svg>
+    <div class="message">
+      <h1><span class="sr-only">404 — </span>{ko('notFound.title')}</h1>
+      <p lang="en">{en('notFound.title')}.</p>
+      <nav>
+        {(['ko','en'] as const).map(lang => (
+          <a href={localePath(lang, '/')} lang={lang} hreflang={lang}>
+            <span aria-hidden="true">←</span> {useTranslations(lang)('notFound.home')}
+          </a>
+        ))}
+      </nav>
+    </div>
   </main>
 </BaseLayout>
+<style>
+  .signature { display: flex; align-items: center; gap: 10px; padding-bottom: 22px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .signature img { margin-left: -6px; }
+  .signature span { font: 13px/1.5 var(--sans); color: var(--sub); }
+  .missing {
+    min-height: calc(100svh - 245px); box-sizing: border-box; display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
+    padding: 70px 3%; gap: clamp(40px, 7vw, 100px); border-bottom: 1px solid var(--line);
+  }
+  .signal { display: block; width: 100%; max-width: 480px; }
+  h1 { font-size: clamp(25px, 2.55vw, 32px); line-height: 1.45; margin: 0; letter-spacing: -.03em; text-wrap: balance; }
+  p { margin: 6px 0 0; color: var(--sub); font-size: 19px; }
+  nav { margin-top: 30px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  nav a {
+    box-sizing: border-box; display: inline-flex; gap: 9px; align-items: center; min-height: 44px;
+    font: 600 14px/1.5 var(--sans); padding: 6px 18px; border: 1px solid #685c42; border-radius: 999px;
+    text-decoration: none; color: var(--accent);
+  }
+  nav span { font-size: 17px; font-weight: 400; }
+  nav a:hover, nav a:focus-visible { background: #221f17; border-color: var(--accent); }
+  @media (max-width: 860px) {
+    .missing { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 55px 0; gap: 34px; }
+    .signal { max-width: 365px; }
+    h1 { font-size: 28px; }
+  }
+  @media (max-width: 520px) {
+    .signal { width: 87%; }
+    .missing { padding: 42px 0; gap: 32px; }
+    h1 { font-size: clamp(21px, 6.15vw, 26px); }
+    p { font-size: 16px; }
+    nav { margin-top: 24px; gap: 10px; }
+    nav a { padding-inline: 14px; }
+  }
+</style>
