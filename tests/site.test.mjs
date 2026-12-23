@@ -181,6 +181,7 @@ const PUBLIC_LINKS = [
   'https://github.com/ksm031116-creator/Galaxy-Repo',
   'https://github.com/ksm031116-creator/Korean-Sign-Language-Study-and-Travel-Plan',
   'https://github.com/ksm031116-creator/CI_TEST_Agent',
+  'https://github.com/NO1CXXDER/Expandra',
 ];
 
 test('링크: 바깥 주소는 공개하기로 한 GitHub 주소뿐이고, 새 창 링크에는 rel="noopener"가 있다', () => {
